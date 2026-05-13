@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЧебурекHouse — Хрустящие чебуреки с душой</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #e8a020;
+      --dark-gold: #c47d0a;
+      --brown: #3b1f0a;
+      --cream: #fdf6ec;
+      --text: #2d1a06;
+      --gray: #f5ede0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--cream);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%; height: 64px;
+      background: rgba(59,31,10,.93);
+      backdrop-filter: blur(6px);
+    }
+    .nav-logo { color: var(--gold); font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: #f0d9b5; text-decoration: none; font-size: .95rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-btn {
+      background: var(--gold); color: var(--brown);
+      border: none; padding: .5rem 1.2rem; border-radius: 2rem;
+      font-weight: 700; cursor: pointer; font-size: .9rem; transition: background .2s;
+    }
+    .nav-btn:hover { background: var(--dark-gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a0a00 0%, #3b1f0a 50%, #5c3010 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(232,160,32,.12) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold); color: var(--brown);
+      font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      padding: .35rem 1rem; border-radius: 2rem; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      color: #fff; line-height: 1.15; margin-bottom: 1.2rem; position: relative;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      max-width: 540px; color: #d4b896; font-size: 1.1rem; line-height: 1.7;
+      margin-bottom: 2.5rem; position: relative;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; position: relative; }
+    .btn-primary {
+      background: var(--gold); color: var(--brown); border: none;
+      padding: .85rem 2.2rem; border-radius: 2rem; font-weight: 700; font-size: 1rem;
+      cursor: pointer; transition: all .2s; text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--dark-gold); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,160,32,.4); }
+    .btn-outline {
+      background: transparent; color: #f0d9b5;
+      border: 2px solid rgba(240,217,181,.4);
+      padding: .85rem 2.2rem; border-radius: 2rem; font-weight: 600; font-size: 1rem;
+      cursor: pointer; transition: all .2s; text-decoration: none;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-emoji { font-size: 6rem; margin-bottom: 1rem; display: block; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--brown);
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+    }
+    .stat { padding: 2rem 1rem; border-right: 1px solid rgba(255,255,255,.08); }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-size: 2.2rem; font-weight: 800; color: var(--gold); }
+    .stat-label { font-size: .85rem; color: #b08060; margin-top: .3rem; text-transform: uppercase; letter-spacing: .08em; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 5rem 6%; }
+    .section-label {
+      font-size: .75rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--dark-gold); margin-bottom: .5rem;
+    }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; margin-bottom: 1rem; }
+    .section-sub { color: #7a5030; max-width: 500px; line-height: 1.7; margin-bottom: 3rem; }
+
+    /* ── MENU ── */
+    #menu { background: var(--gray); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: #fff; border-radius: 1.2rem;
+      overflow: hidden; box-shadow: 0 2px 12px rgba(59,31,10,.08);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(59,31,10,.15); }
+    .card-img {
+      height: 160px; display: flex; align-items: center; justify-content: center;
+      font-size: 4.5rem;
+    }
+    .card-body { padding: 1.2rem 1.4rem 1.4rem; }
+    .card-tag {
+      display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; padding: .2rem .7rem; border-radius: 1rem;
+      margin-bottom: .6rem;
+    }
+    .tag-classic { background: #fde8b8; color: #8a5a00; }
+    .tag-special { background: #ffd6d6; color: #8a0000; }
+    .tag-veg { background: #d4f5d4; color: #1a6b1a; }
+    .tag-hot { background: #ffe0b8; color: #8a3a00; }
+    .card h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+    .card p { font-size: .88rem; color: #7a5030; line-height: 1.55; margin-bottom: 1rem; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .price { font-size: 1.3rem; font-weight: 800; color: var(--dark-gold); }
+    .card-btn {
+      background: var(--gold); border: none; color: var(--brown);
+      padding: .45rem 1.1rem; border-radius: 1.5rem; font-weight: 700; font-size: .88rem;
+      cursor: pointer; transition: background .2s;
+    }
+    .card-btn:hover { background: var(--dark-gold); }
+
+    /* ── WHY US ── */
+    #why { background: var(--cream); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .why-card {
+      background: var(--gray); border-radius: 1rem; padding: 1.8rem 1.4rem;
+      border-left: 4px solid var(--gold);
+    }
+    .why-icon { font-size: 2rem; margin-bottom: .8rem; }
+    .why-card h4 { font-size: 1rem; margin-bottom: .4rem; }
+    .why-card p { font-size: .87rem; color: #7a5030; line-height: 1.6; }
+
+    /* ── ORDER ── */
+    #order { background: linear-gradient(135deg, var(--brown) 0%, #5c3010 100%); }
+    #order .section-label { color: var(--gold); }
+    #order .section-title { color: #fff; }
+    #order .section-sub { color: #c4a07a; }
+    .order-form {
+      max-width: 560px;
+      display: grid; gap: 1rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group label { font-size: .85rem; color: #d4b896; font-weight: 600; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15);
+      border-radius: .6rem; padding: .7rem 1rem; color: #fff; font-size: .95rem;
+      font-family: inherit; transition: border .2s; outline: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,.35); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group select option { background: var(--brown); color: #fff; }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .submit-btn {
+      background: var(--gold); color: var(--brown); border: none;
+      padding: .9rem 2rem; border-radius: 2rem; font-weight: 800; font-size: 1rem;
+      cursor: pointer; transition: all .2s; width: fit-content;
+    }
+    .submit-btn:hover { background: #f0b030; transform: translateY(-2px); }
+    .success-msg {
+      display: none; background: rgba(100,200,100,.15); border: 1px solid rgba(100,200,100,.4);
+      border-radius: .8rem; padding: 1rem 1.4rem; color: #90e890; font-weight: 600;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a0a00; color: #7a5030;
+      padding: 2.5rem 6%; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { color: var(--gold); font-size: 1.2rem; font-weight: 700; }
+    footer p { font-size: .85rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: #7a5030; text-decoration: none; font-size: .85rem; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">🥟 ЧебурекHouse</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Меню</a></li>
+    <li><a href="#why">О нас</a></li>
+    <li><a href="#order">Заказать</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+    Заказать сейчас
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-emoji">🥟</span>
+  <div class="hero-badge">Горячие · Хрустящие · Сочные</div>
+  <h1>Лучшие <span>чебуреки</span><br>в городе</h1>
+  <p>Хрустящее тесто, щедрая начинка и аромат, который помнишь с детства. Готовим каждый заказ свежим — никакой заморозки.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#menu">Смотреть меню</a>
+    <a class="btn-outline" href="#order">Оформить заказ</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">12+</div>
+    <div class="stat-label">Видов начинки</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5000+</div>
+    <div class="stat-label">Довольных гостей</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">8 лет</div>
+    <div class="stat-label">На рынке</div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-label">Наше меню</div>
+  <h2 class="section-title">Выбирай своего любимца</h2>
+  <p class="section-sub">Только натуральные продукты. Тесто замешиваем вручную каждое утро.</p>
+
+  <div class="menu-grid">
+
+    <div class="card">
+      <div class="card-img" style="background:#fff8e8;">🥩</div>
+      <div class="card-body">
+        <span class="card-tag tag-classic">Классика</span>
+        <h3>Чебурек с говядиной</h3>
+        <p>Сочный говяжий фарш с луком, чёрным перцем и зеленью в хрустящем тесте.</p>
+        <div class="card-footer">
+          <span class="price">85 ₽</span>
+          <button class="card-btn" onclick="selectItem('Чебурек с говядиной')">В заказ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img" style="background:#fff3f3;">🐑</div>
+      <div class="card-body">
+        <span class="card-tag tag-special">Особый</span>
+        <h3>Чебурек с бараниной</h3>
+        <p>Настоящий вкус Кавказа — баранина с кинзой, луком и восточными специями.</p>
+        <div class="card-footer">
+          <span class="price">95 ₽</span>
+          <button class="card-btn" onclick="selectItem('Чебурек с бараниной')">В заказ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img" style="background:#f3f8ff;">🐓</div>
+      <div class="card-body">
+        <span class="card-tag tag-classic">Классика</span>
+        <h3>Чебурек с курицей</h3>
+        <p>Нежный куриный фарш с молодым луком, укропом и сливочным маслом.</p>
+        <div class="card-footer">
+          <span class="price">80 ₽</span>
+          <button class="card-btn" onclick="selectItem('Чебурек с курицей')">В заказ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img" style="background:#f3fff3;">🧀</div>
+      <div class="card-body">
+        <span class="card-tag tag-veg">Вегетарианский</span>
+        <h3>Чебурек с сыром</h3>
+        <p>Тянущийся сулугуни с зеленью — любимец тех, кто не представляет жизни без сыра.</p>
+        <div class="card-footer">
+          <span class="price">75 ₽</span>
+          <button class="card-btn" onclick="selectItem('Чебурек с сыром')">В заказ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img" style="background:#fff8f0;">🍄</div>
+      <div class="card-body">
+        <span class="card-tag tag-veg">Вегетарианский</span>
+        <h3>Чебурек с грибами</h3>
+        <p>Жареные шампиньоны с луком, сметаной и зеленью. Аромат — на весь двор.</p>
+        <div class="card-footer">
+          <span class="price">75 ₽</span>
+          <button class="card-btn" onclick="selectItem('Чебурек с грибами')">В заказ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img" style="background:#fff0e8;">🌶️</div>
+      <div class="card-body">
+        <span class="card-tag tag-hot">Острый</span>
+        <h3>Чебурек «Огонь»</h3>
+        <p>Говядина + халапеньо + острый соус. Для смелых. Огнетушитель не входит в стоимость 😄</p>
+        <div class="card-footer">
+          <span class="price">90 ₽</span>
+          <button class="card-btn" onclick="selectItem('Чебурек Огонь')">В заказ</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-label">Почему мы</div>
+  <h2 class="section-title">Делаем с любовью — слышно в хрусте</h2>
+  <p class="section-sub">Мы не просто жарим чебуреки. Мы сохраняем традицию, которую привезли с юга.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🌾</div>
+      <h4>Тесто ручной работы</h4>
+      <p>Замешиваем каждое утро по семейному рецепту — без дрожжей, только мука, вода и душа.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔥</div>
+      <h4>Жарим при заказе</h4>
+      <p>Никакой заморозки. Каждый чебурек уходит прямо со сковороды — горячим и хрустящим.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🛒</div>
+      <h4>Свежие продукты</h4>
+      <p>Мясо от проверенных ферм, зелень с рынка каждое утро, сыр — от местных производителей.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <h4>Быстро и удобно</h4>
+      <p>Готовим за 5–7 минут. Доставка по городу — 30–40 минут или заберите сами.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="section-label">Заказ</div>
+  <h2 class="section-title">Оформить заказ</h2>
+  <p class="section-sub">Заполните форму, и мы свяжемся с вами в течение 5 минут для подтверждения.</p>
+
+  <form class="order-form" id="orderForm" onsubmit="submitOrder(event)">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Ваше имя</label>
+        <input type="text" placeholder="Иван" required />
+      </div>
+      <div class="form-group">
+        <label>Телефон</label>
+        <input type="tel" placeholder="+7 (999) 000-00-00" required />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Что хотите заказать?</label>
+      <select id="menuSelect" required>
+        <option value="" disabled selected>— Выберите чебурек —</option>
+        <option>Чебурек с говядиной — 85 ₽</option>
+        <option>Чебурек с бараниной — 95 ₽</option>
+        <option>Чебурек с курицей — 80 ₽</option>
+        <option>Чебурек с сыром — 75 ₽</option>
+        <option>Чебурек с грибами — 75 ₽</option>
+        <option>Чебурек «Огонь» — 90 ₽</option>
+        <option>Несколько позиций (опишите ниже)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Адрес или комментарий</label>
+      <textarea placeholder="Адрес доставки, количество, пожелания..."></textarea>
+    </div>
+    <button type="submit" class="submit-btn">🥟 Отправить заказ</button>
+    <div class="success-msg" id="successMsg">
+      ✅ Заказ принят! Мы позвоним вам в течение 5 минут.
+    </div>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">🥟 ЧебурекHouse</span>
+  <p>© 2026 ЧебурекHouse. Все права защищены.</p>
+  <div class="footer-links">
+    <a href="#menu">Меню</a>
+    <a href="#why">О нас</a>
+    <a href="#order">Заказать</a>
+  </div>
+</footer>
+
+<script>
+  function selectItem(name) {
+    const sel = document.getElementById('menuSelect');
+    for (let opt of sel.options) {
+      if (opt.text.startsWith(name)) { sel.value = opt.value; break; }
+    }
+    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function submitOrder(e) {
+    e.preventDefault();
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'block';
+    e.target.reset();
+    setTimeout(() => { msg.style.display = 'none'; }, 6000);
+  }
+
+  // smooth scroll for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
